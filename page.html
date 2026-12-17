@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration Form — Parul University</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>Parul University</h1>
+      <h2>Student Registration Form</h2>
+      <p>Department of Computer Science &amp; Engineering</p>
+    </header>
+
+    <form id="registrationForm">
+      <!-- Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="form-row">
+          <label class="field-label" for="fullName">Full Name:</label>
+          <input type="text" id="fullName" name="fullName" placeholder="Enter full name" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="enrollment">Enrollment Number:</label>
+          <input type="text" id="enrollment" name="enrollment" placeholder="Enter enrollment number" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="example@paruluniversity.ac.in" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="mobile">Mobile Number:</label>
+          <input type="tel" id="mobile" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="dob">Date of Birth:</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">Gender:</label>
+          <div class="inline-options">
+            <label><input type="radio" name="gender" value="Male" required /> Male</label>
+            <label><input type="radio" name="gender" value="Female" /> Female</label>
+            <label><input type="radio" name="gender" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="address">Address:</label>
+          <textarea id="address" name="address" rows="3" placeholder="Enter your address" required></textarea>
+        </div>
+      </fieldset>
+
+      <!-- Academic Information -->
+      <fieldset>
+        <legend>Academic Information</legend>
+
+        <div class="form-row">
+          <label class="field-label" for="branch">Branch:</label>
+          <select id="branch" name="branch" required>
+            <option value="" selected disabled>Select Branch</option>
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="AI">CSE (AI)</option>
+            <option value="DS">CSE (Data Science)</option>
+            <option value="Cyber">Cyber Security</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="semester">Semester:</label>
+          <select id="semester" name="semester" required>
+            <option value="1st Semester">1st Semester</option>
+            <option value="2nd Semester">2nd Semester</option>
+            <option value="3rd Semester">3rd Semester</option>
+            <option value="4th Semester">4th Semester</option>
+            <option value="5th Semester">5th Semester</option>
+            <option value="6th Semester" selected>6th Semester</option>
+            <option value="7th Semester">7th Semester</option>
+            <option value="8th Semester">8th Semester</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="division">Division:</label>
+          <input type="text" id="division" name="division" value="6CSE6" required />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">Technical Skills:</label>
+          <div class="inline-options">
+            <label><input type="checkbox" name="skills" value="HTML" /> HTML</label>
+            <label><input type="checkbox" name="skills" value="CSS" /> CSS</label>
+            <label><input type="checkbox" name="skills" value="JavaScript" /> JavaScript</label>
+            <label><input type="checkbox" name="skills" value="Python" /> Python</label>
+            <label><input type="checkbox" name="skills" value="Java" /> Java</label>
+            <label><input type="checkbox" name="skills" value="SQL" /> SQL</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="github">GitHub Profile:</label>
+          <input type="url" id="github" name="github" placeholder="https://github.com/username" />
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="resume">Upload Resume:</label>
+          <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx" />
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset">Reset</button>
+      </div>
+
+      <div id="confirmationMsg" class="confirmation" role="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("registrationForm");
+    const msg = document.getElementById("confirmationMsg");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim() || "Student";
+      const enroll = document.getElementById("enrollment").value.trim();
+      msg.textContent = `Registration submitted successfully for ${name}${enroll ? " (" + enroll + ")" : ""}!`;
+      msg.classList.add("show");
+    });
+
+    form.addEventListener("reset", function () {
+      msg.classList.remove("show");
+      msg.textContent = "";
+    });
+  </script>
+</body>
+</html>

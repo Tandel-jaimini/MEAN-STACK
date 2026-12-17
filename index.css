@@ -1,0 +1,223 @@
+/* Basic page styling, matching the simple layout in the reference image. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 50%, #dbeafe 100%);
+  color: #1e293b;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 28px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(30, 41, 59, 0.1);
+  border: 1px solid #cbd5e1;
+}
+
+.page-header {
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid #4f46e5;
+}
+
+.page-header h1 {
+  font-size: 1.75rem;
+  color: #1e1b4b;
+  margin-bottom: 4px;
+}
+
+.page-header h2 {
+  font-size: 1.15rem;
+  color: #4f46e5;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+fieldset {
+  border: 1.5px solid #475569;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  background-color: #f8fafc;
+}
+
+legend {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #3730a3;
+  padding: 0 8px;
+  background-color: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 4px;
+}
+
+.form-row {
+  margin-bottom: 14px;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+label.field-label {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1e293b;
+  min-width: 145px;
+  margin-bottom: 4px;
+  vertical-align: top;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="url"],
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  padding: 6px 10px;
+  width: 260px;
+  max-width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.inline-options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.inline-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #4f46e5;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  font-size: 0.88rem;
+  margin-top: 2px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.05s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.btn-submit {
+  background-color: #4f46e5;
+  color: #ffffff;
+}
+
+.btn-submit:hover {
+  background-color: #4338ca;
+}
+
+.btn-reset {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+.btn-reset:hover {
+  background-color: #cbd5e1;
+}
+
+.confirmation {
+  display: none;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background-color: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.confirmation.show {
+  display: block;
+}
+
+@media (max-width: 540px) {
+  .container {
+    padding: 20px 18px;
+  }
+
+  label.field-label {
+    display: block;
+    min-width: auto;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="url"],
+  select,
+  textarea {
+    width: 100%;
+  }
+}
